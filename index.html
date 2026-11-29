@@ -131,20 +131,39 @@ return "";
 
 
 
+
 function detectType(text) {
   let s = text.toLowerCase();
 
   // QC Agent — prioritas pertama
   if (
-  s.includes("qc") ||
-  s.includes("audit") ||
-  s.includes("evaluasi") ||
-  s.includes("koreksi") ||
-  s.includes("kritik") ||
-  s.includes("cek kualitas")
-) return "Pemeriksaan kualitas";
+    s.includes("qc") ||
+    s.includes("audit") ||
+    s.includes("evaluasi") ||
+    s.includes("koreksi") ||
+    s.includes("kritik") ||
+    s.includes("cek kualitas") ||
+    s.includes("periksa naskah")
+  ) return "Pemeriksaan kualitas";
 
-  // Creative Agent — sebelum SEO
+  // Research Agent — sebelum Script Agent
+  if (
+    s.includes("riset") ||
+    s.includes("penelitian") ||
+    s.includes("sejarah") ||
+    s.includes("fakta") ||
+    s.includes("sumber") ||
+    s.includes("referensi") ||
+    s.includes("verifikasi") ||
+    s.includes("gambaran topik") ||
+    s.includes("laporan riset") ||
+    s.includes("riset awal") ||
+    s.includes("cek fakta") ||
+    s.includes("validasi fakta") ||
+    s.includes("data penelitian")
+  ) return "Riset ide";
+
+  // Creative Agent
   if (
     s.includes("prompt") ||
     s.includes("gambar") ||
@@ -166,7 +185,7 @@ function detectType(text) {
     s.includes("tag")
   ) return "SEO YouTube/TikTok";
 
-  // Script Agent
+  // Script Agent — setelah Research
   if (
     s.includes("lirik") ||
     s.includes("lagu") ||
@@ -178,26 +197,9 @@ function detectType(text) {
     s.includes("vo")
   ) return "Penulisan naskah";
 
-  // Research Agent
-  if (
-    s.includes("riset") ||
-    s.includes("penelitian") ||
-    s.includes("sejarah") ||
-    s.includes("fakta") ||
-    s.includes("sumber") ||
-    s.includes("referensi") ||
-    s.includes("diteliti") ||
-    s.includes("perlu verifikasi") ||
-    s.includes("gambaran topik") ||
-    s.includes("informasi") ||
-    s.includes("ide") ||
-    s.includes("topik") ||
-    s.includes("rekomendasi") ||
-    s.includes("penjelasan")
-  ) return "Riset ide";
-
   return "Riset ide";
-                    }
+}
+
 
       
 
