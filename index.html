@@ -135,6 +135,13 @@ return "";
 function detectType(text) {
   let s = text.toLowerCase();
 
+  // Abaikan nama channel saat menentukan jenis tugas
+  s = s.replace(/fakta dunia/g, "");
+  s = s.replace(/vyron dj/g, "");
+  s = s.replace(/ureung kaya/g, "");
+  s = s.replace(/affiliate studio/g, "");
+  s = s.replace(/safrizal/g, "");
+
   // QC Agent — prioritas pertama
   if (
     s.includes("qc") ||
